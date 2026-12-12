@@ -8,9 +8,9 @@ Create Date: 2026-08-23 00:00:00.000000
 
 from compression import zstd
 
-import orjson
 import sqlalchemy as sa
 from alembic import op
+from pydantic_core import from_json, to_json
 from sqlalchemy.dialects import mysql
 
 # revision identifiers, used by Alembic.
@@ -34,9 +34,11 @@ def compress_metadata(table_name: str) -> None:
     ).mappings()
     for row in rows:
         metadata = row['metadata']
-        if isinstance(metadata, str | bytes | bytearray | memoryview):
-            metadata = orjson.loads(metadata)
-        compressed = zstd.compress(orjson.dumps(metadata))
+        if isinstance(metadata, memoryview):
+            metadata = bytes(metadata)
+        if isinstance(metadata, str | bytes | bytearray):
+            metadata = from_json(metadata)
+        compressed = zstd.compress(to_json(metadata))
         connection.execute(
             sa.text(
                 f'UPDATE {table_name} SET metadata_zstd = :metadata WHERE path = :path'
