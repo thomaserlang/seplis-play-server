@@ -1,4 +1,4 @@
-FROM ghcr.io/astral-sh/uv:python3.14-trixie AS pybuilder
+FROM ghcr.io/astral-sh/uv:python3.15-trixie AS pybuilder
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
@@ -14,9 +14,9 @@ COPY . /app
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked
 
-FROM python:3.14-slim-trixie
+FROM python:3.15-slim-trixie
 
-ARG JELLYFIN_FFMPEG_VERSION=8.1.2-3-trixie
+ARG JELLYFIN_FFMPEG_VERSION=8.1.3-2-trixie
 
 RUN \
   apt-get update && \

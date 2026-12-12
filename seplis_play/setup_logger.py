@@ -13,7 +13,6 @@ logger.remove()
 if 'pytest' not in sys.modules:
     sentry_sdk.init(
         dsn=config.sentry_dsn,
-        send_default_pii=True,
         integrations=[
             LoguruIntegration(
                 level=LoggingLevels.INFO.value,

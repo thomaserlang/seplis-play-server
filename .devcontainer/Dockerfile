@@ -1,10 +1,11 @@
-FROM python:3.14-slim-trixie
+FROM python:3.15-slim-trixie
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 ARG USERNAME=seplis
 ARG USER_UID=1000
 ARG USER_GID=${USER_UID}
+ARG JELLYFIN_FFMPEG_VERSION=8.1.3-2-trixie
 
 ENV DEBIAN_FRONTEND=noninteractive \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
@@ -34,7 +35,7 @@ RUN apt-get update \
         > /etc/apt/sources.list.d/jellyfin.list \
     && apt-get update \
     && apt-get install -y --no-install-recommends \
-        jellyfin-ffmpeg7 \
+        jellyfin-ffmpeg8="${JELLYFIN_FFMPEG_VERSION}" \
         mesa-va-drivers \
     && groupadd --gid "${USER_GID}" "${USERNAME}" \
     && useradd --uid "${USER_UID}" --gid "${USER_GID}" -m -s /bin/bash "${USERNAME}" \
