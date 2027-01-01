@@ -16,7 +16,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 FROM python:3.15-slim-trixie
 
-ARG JELLYFIN_FFMPEG_VERSION=8.1.3-2-trixie
+ARG JELLYFIN_FFMPEG_VERSION=8.1.4-1-trixie
 
 RUN \
   apt-get update && \
